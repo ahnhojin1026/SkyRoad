@@ -1,0 +1,2 @@
+origin,destination,origin_country,destination_country,frequency_per_week,airlines,airport_variants,origin_airports,destination_airports,via,valid_from,valid_to,season,launch_note,source_record_key
+Seoul,London,KR,GB,35,KE/OZ,,ICN,LHR,,2026-09-01,2026-10-31,S26,fixture service,fixture-seoul-london-s26

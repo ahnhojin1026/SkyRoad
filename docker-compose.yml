@@ -1,0 +1,66 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_DB: skyroad
+      POSTGRES_USER: skyroad
+      POSTGRES_PASSWORD: skyroad
+    ports:
+      - "5432:5432"
+    volumes:
+      - skyroad_postgres_data:/var/lib/postgresql/data
+      - ./db/migrations/001_initial_schema.sql:/docker-entrypoint-initdb.d/001_initial_schema.sql:ro
+      - ./db/migrations/002_ingestion_runs.sql:/docker-entrypoint-initdb.d/002_ingestion_runs.sql:ro
+      - ./db/migrations/003_flight_operations.sql:/docker-entrypoint-initdb.d/003_flight_operations.sql:ro
+      - ./db/migrations/004_airline_identity.sql:/docker-entrypoint-initdb.d/004_airline_identity.sql:ro
+      - ./db/migrations/005_airline_match_candidates.sql:/docker-entrypoint-initdb.d/005_airline_match_candidates.sql:ro
+      - ./db/migrations/006_schema_migrations.sql:/docker-entrypoint-initdb.d/006_schema_migrations.sql:ro
+      - ./db/migrations/007_admin_audit_log.sql:/docker-entrypoint-initdb.d/007_admin_audit_log.sql:ro
+      - ./db/seed/001_sample_asia.sql:/docker-entrypoint-initdb.d/008_sample_asia.sql:ro
+      - ./db/seed/002_airlines_curated.sql:/docker-entrypoint-initdb.d/009_airlines_curated.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U skyroad -d skyroad"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: ./services/api
+    environment:
+      DATABASE_URL: postgresql://skyroad:skyroad@db:5432/skyroad
+      SKYROAD_ADMIN_TOKEN: dev-admin-token
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  ingestion:
+    build:
+      context: ./services/ingestion
+    profiles: ["ingestion"]
+    environment:
+      DATABASE_URL: postgresql://skyroad:skyroad@db:5432/skyroad
+      RAW_DATA_DIR: /data/raw
+    volumes:
+      - ./data/raw:/data/raw
+    depends_on:
+      db:
+        condition: service_healthy
+
+  migration:
+    build:
+      context: ./services/migration
+    profiles: ["migration"]
+    environment:
+      DATABASE_URL: postgresql://skyroad:skyroad@db:5432/skyroad
+      MIGRATIONS_DIR: /migrations
+    volumes:
+      - ./db/migrations:/migrations:ro
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  skyroad_postgres_data:

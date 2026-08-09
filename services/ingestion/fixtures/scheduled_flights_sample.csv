@@ -1,0 +1,2 @@
+scheduled_service_source_record_key,operating_airline,operating_flight_number,origin_iata,destination_iata,departure_local_time,arrival_local_time,departure_timezone,arrival_timezone,days_of_week,valid_from,valid_to,aircraft_type_code,marketing,source_record_key
+fixture-seoul-london-s26,KE,907,ICN,LHR,13:10,18:20,Asia/Seoul,Europe/London,1234567,2026-09-01,2026-10-31,77W,OZ:1234|JL:7890,synthetic-ke907-fixture

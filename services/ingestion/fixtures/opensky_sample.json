@@ -1,0 +1,22 @@
+{
+  "arrivals": [
+    {
+      "icao24": "abc123",
+      "firstSeen": 1786212000,
+      "estDepartureAirport": "RJTT",
+      "lastSeen": 1786219200,
+      "estArrivalAirport": "RKSI",
+      "callsign": "AAR123 "
+    }
+  ],
+  "departures": [
+    {
+      "icao24": "def456",
+      "firstSeen": 1786222800,
+      "estDepartureAirport": "RKSI",
+      "lastSeen": 1786230000,
+      "estArrivalAirport": "RJTT",
+      "callsign": "JAL456 "
+    }
+  ]
+}

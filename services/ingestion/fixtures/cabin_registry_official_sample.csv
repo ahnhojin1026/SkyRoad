@@ -1,0 +1,10 @@
+airline_iata,manufacturer,model,configuration_code,valid_from,valid_to,first_class_seats,business_class_seats,premium_economy_seats,economy_class_seats,reported_total_seats,source_url,notes
+KE,Boeing,777-300ER,KE-77W-328,2026-01-01,2099-12-31,,,,,328,https://www.koreanair.com/contents/plan-your-travel/in-flight-experience/fleet/b777,Official total only; cabin split not published in this registry.
+KE,Boeing,777-300ER,KE-77W-277,2026-01-01,2099-12-31,,,,,277,https://www.koreanair.com/contents/plan-your-travel/in-flight-experience/fleet/b777,Official total only; cabin split not published in this registry.
+KE,Boeing,777-300ER,KE-77W-291,2026-01-01,2099-12-31,,,,,291,https://www.koreanair.com/contents/plan-your-travel/in-flight-experience/fleet/b777,Official total only; cabin split not published in this registry.
+KE,Boeing,787-10,KE-78X-325,2026-01-01,2099-12-31,,,,,325,https://www.koreanair.com/contents/plan-your-travel/in-flight-experience/fleet/b787,Official total only; cabin split not published in this registry.
+KE,Boeing,787-9,KE-789-278,2026-01-01,2099-12-31,,,,,278,https://www.koreanair.com/contents/plan-your-travel/in-flight-experience/fleet/b787,Official total only; cabin split not published in this registry.
+OZ,Airbus,A350-900,OZ-359-311,2026-01-01,2099-12-31,0,28,36,247,,https://asiana350.flyasiana.com/pc/html/index.html?keyGroup=09&pageId=PC_0072,Official cabin counts: Business Smartium 28 Economy Smartium 36 Economy 247.
+NH,Boeing,787-8,NH-788-240,2026-01-01,2099-12-31,0,42,0,198,,https://www.ana.co.jp/en/us/travel-information/seat-map/b787-8/,Official cabin counts.
+NH,Boeing,787-8,NH-788-184,2026-01-01,2099-12-31,0,32,14,138,,https://www.ana.co.jp/en/us/travel-information/seat-map/b787-8/,Official cabin counts.
+NH,Boeing,777-300ER,NH-77W-212,2026-01-01,2099-12-31,8,64,24,116,,https://www.ana.co.jp/en/us/travel-information/seat-map/b777-300er/,Official cabin counts.
